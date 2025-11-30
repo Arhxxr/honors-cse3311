@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma Tutorial - OOSE Honors Project</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Figma UI/UX Tutorial</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Tutorial</a></li>
+                <li><a href="report.html">Full Report</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>UI/UX Prototyping with Figma</h1>
+            <p class="subtitle">A Comprehensive Tutorial for Object-Oriented Software Engineering</p>
+            <p class="author">By Arham Shams Sameer | CSE 3311 Honors Contract</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro-section">
+            <h2>Welcome to the Tutorial</h2>
+            <p>This tutorial will guide you through building a <strong>Course Registration System</strong> prototype in Figma, demonstrating how modern UI/UX tools integrate with Object-Oriented Software Engineering principles.</p>
+            
+            <div class="info-box">
+                <h3>What You'll Learn</h3>
+                <ul>
+                    <li>How to set up a professional Figma project with design systems</li>
+                    <li>Creating reusable components using OOP principles (encapsulation, inheritance, polymorphism)</li>
+                    <li>Building interactive prototypes with Auto Layout (Flexbox)</li>
+                    <li>Engineering handoff and code generation</li>
+                </ul>
+            </div>
+
+            <div class="info-box prerequisites">
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>A free Figma account (sign up at <a href="https://figma.com" target="_blank">figma.com</a>)</li>
+                    <li>Basic understanding of UI concepts</li>
+                    <li>Familiarity with Object-Oriented Programming</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="progress-tracker">
+            <h3>Tutorial Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p class="progress-text"><span id="progressCount">0</span> of <span id="totalSteps">9</span> steps completed</p>
+        </div>
+
+        <section class="tutorial-section">
+            <h2>Phase 1: Environment Setup and Design System</h2>
+            
+            <div class="step" data-step="1">
+                <div class="step-header">
+                    <input type="checkbox" id="step1" class="step-checkbox">
+                    <label for="step1">
+                        <h3>Step 1: Initialize the Project</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li><strong>Access Figma:</strong> Log in to <a href="https://figma.com" target="_blank">figma.com</a></li>
+                        <li><strong>New File:</strong> Create a "New Design File" and name it <code>CSE3311_Project_YourName</code></li>
+                        <li><strong>Page Structure:</strong> In the left Layers panel, organize your work:
+                            <ul>
+                                <li>Page 1: Cover (A thumbnail for the project)</li>
+                                <li>Page 2: Design System (Where all components live)</li>
+                                <li>Page 3: Prototypes (Where the screens and flows live)</li>
+                                <li>Page 4: Archive (For discarded ideas)</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <div class="tip">
+                        Organizing pages from the start helps maintain a clean workflow, especially in team projects.
+                    </div>
+                </div>
+            </div>
+
+            <div class="step" data-step="2">
+                <div class="step-header">
+                    <input type="checkbox" id="step2" class="step-checkbox">
+                    <label for="step2">
+                        <h3>Step 2: Define Design Tokens (Variables)</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <p>Instead of hardcoding colors, we use Styles. This maps to defining constants in code.</p>
+                    <ol>
+                        <li>Navigate to the Design System page</li>
+                        <li><strong>Color Palette:</strong>
+                            <ul>
+                                <li>Draw a square (press <kbd>R</kbd>). Fill it with UTA-like blue: <code>#0064B1</code></li>
+                                <li>Click the Style icon (four dots) → Plus (+). Name: <code>Brand/Primary</code></li>
+                                <li>Repeat for:
+                                    <ul>
+                                        <li><code>Brand/Secondary</code> (<code>#F58025</code>)</li>
+                                        <li><code>Neutral/White</code> (<code>#FFFFFF</code>)</li>
+                                        <li><code>Text/Primary</code> (<code>#171717</code>)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li><strong>Typography Scale:</strong>
+                            <ul>
+                                <li><strong>H1:</strong> Size 24px, Weight Bold. Save Style as <code>Display/H1</code></li>
+                                <li><strong>Body:</strong> Size 16px, Weight Regular. Save Style as <code>Body/Primary</code></li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <div class="note">
+                        This establishes the <code>typography.css</code> or <code>theme.js</code> file for your project, enabling consistent styling across components.
+                    </div>
+                </div>
+            </div>
+
+            <div class="step" data-step="3">
+                <div class="step-header">
+                    <input type="checkbox" id="step3" class="step-checkbox">
+                    <label for="step3">
+                        <h3>Step 3: Create the Grid System</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li>Press <kbd>F</kbd> to create a Frame. Select <strong>iPhone 15 Pro</strong> (393px width)</li>
+                        <li>In the right sidebar, click <strong>Layout Grid</strong> → Plus (+)</li>
+                        <li>Settings: <strong>Columns</strong>, Count: 4, Margin: 16px, Gutter: 16px</li>
+                    </ol>
+                    <div class="insight">
+                        This grid ensures all elements align mathematically, critical for responsive implementations later.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <h2>Phase 2: Building Components (Atoms & Molecules)</h2>
+
+            <div class="step" data-step="4">
+                <div class="step-header">
+                    <input type="checkbox" id="step4" class="step-checkbox">
+                    <label for="step4">
+                        <h3>Step 4: The "Button" Component (Mastering Auto Layout)</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li><strong>Text Layer:</strong> Type "Register". Apply <code>Body/Primary</code> style</li>
+                        <li><strong>Auto Layout Wrapper:</strong> Select text, Press <kbd>Shift + A</kbd></li>
+                        <li><strong>Styling:</strong>
+                            <ul>
+                                <li>Fill: <code>Brand/Primary</code></li>
+                                <li>Padding: Horizontal 24px, Vertical 12px</li>
+                                <li>Radius: 8px</li>
+                            </ul>
+                        </li>
+                        <li><strong>Componentize:</strong> Press <kbd>Ctrl+Alt+K</kbd> (Windows) / <kbd>Cmd+Option+K</kbd> (Mac). Name: <code>Button</code></li>
+                        <li><strong>Variants:</strong> Add "Hover" and "Disabled" states (corresponds to CSS pseudo-classes)</li>
+                    </ol>
+                    <div class="concept">
+                        This button is a <em>class definition</em>. Each instance you create will inherit these properties, demonstrating <strong>encapsulation</strong> and <strong>inheritance</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <div class="step" data-step="5">
+                <div class="step-header">
+                    <input type="checkbox" id="step5" class="step-checkbox">
+                    <label for="step5">
+                        <h3>Step 5: The "Input Field" Component</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li><strong>Label:</strong> Create text "Course Number"</li>
+                        <li><strong>Input Box:</strong> Create a Frame with Stroke and Placeholder text. Set width to <strong>Fill Container</strong></li>
+                        <li><strong>Combine:</strong> Select Label and Input Box. Press <kbd>Shift + A</kbd>. Gap: 4px. Componentize as <code>Input/Text</code></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="step" data-step="6">
+                <div class="step-header">
+                    <input type="checkbox" id="step6" class="step-checkbox">
+                    <label for="step6">
+                        <h3>Step 6: The "Course Card" (The Molecule)</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li><strong>Container:</strong> Create Auto Layout Frame. Fill: White. Add Shadow: Drop Shadow</li>
+                        <li><strong>Structure:</strong> Add three rows:
+                            <ul>
+                                <li>Header Row (Course Code + Status badge)</li>
+                                <li>Title Row (Course name)</li>
+                                <li>Meta Row (Credits, Instructor info)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Assembly:</strong> Stack vertically with Gap: 8px. Padding: 16px</li>
+                        <li><strong>Interaction (Expandable Card):</strong>
+                            <ul>
+                                <li>Add Property <code>Expanded</code> (Boolean: False/True)</li>
+                                <li>In True variant, add Description text and Register button</li>
+                                <li><strong>Wiring:</strong> Connect False variant to True variant. Trigger: On Tap. Animation: Smart Animate, Ease Out, 300ms</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <div class="concept">
+                        The Boolean property demonstrates <strong>polymorphism</strong> - the same component class can exhibit different behaviors based on its state.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <h2>Phase 3: Screen Construction</h2>
+
+            <div class="step" data-step="7">
+                <div class="step-header">
+                    <input type="checkbox" id="step7" class="step-checkbox">
+                    <label for="step7">
+                        <h3>Step 7: The "Search & List" Screen</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li><strong>Frame:</strong> Create iPhone 15 Pro frame named <code>Home</code></li>
+                        <li><strong>Header:</strong> Create Rectangle with <code>Brand/Primary</code> fill. Add title text "Course Search"</li>
+                        <li><strong>Search Bar:</strong> Drag <code>Input/Text</code> instance into the screen</li>
+                        <li><strong>Course List:</strong> Drag 4 instances of <code>Course Card</code>. Select all cards and wrap in Auto Layout (Vertical direction)</li>
+                        <li><strong>Scrolling:</strong> Select the list container. In Prototype tab, set <strong>Overflow Scrolling</strong> to <strong>Vertical</strong></li>
+                    </ol>
+                    <div class="tip">
+                        Use actual course data from CSE 3311 project for realistic prototypes (e.g., "CSE 3311 - Object-Oriented Software Engineering").
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <h2>Phase 4: Validating the Prototype</h2>
+
+            <div class="step" data-step="8">
+                <div class="step-header">
+                    <input type="checkbox" id="step8" class="step-checkbox">
+                    <label for="step8">
+                        <h3>Step 8: The Presentation View</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li>Click the <strong>Play</strong> button in the top-right corner</li>
+                        <li><strong>Test Interactions:</strong> Click on a "Course Card". Verify it expands smoothly and pushes other cards down</li>
+                        <li><strong>Engineering Check:</strong> If cards overlap instead of pushing down, verify the parent Frame uses Auto Layout with proper spacing</li>
+                    </ol>
+                    <div class="warning">
+                        Cards overlapping? Make sure the list container has Auto Layout enabled with vertical direction.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorial-section">
+            <h2>Phase 5: Engineering Handoff</h2>
+
+            <div class="step" data-step="9">
+                <div class="step-header">
+                    <input type="checkbox" id="step9" class="step-checkbox">
+                    <label for="step9">
+                        <h3>Step 9: Using Dev Mode / Inspect</h3>
+                    </label>
+                </div>
+                <div class="step-content">
+                    <ol>
+                        <li>Select the "Register" button component</li>
+                        <li>Open the <strong>Inspect</strong> panel (right sidebar) or switch to <strong>Dev Mode</strong></li>
+                        <li><strong>CSS Output:</strong> You'll see code like:</li>
+                    </ol>
+                    <pre><code>display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 12px 24px;
+gap: 8px;
+background: var(--brand-primary); 
+border-radius: 8px;</code></pre>
+                    <ol start="4">
+                        <li><strong>Verification:</strong> Check that all margins and padding align with the 4px/8px grid system</li>
+                    </ol>
+                    <div class="insight">
+                        Auto Layout in Figma directly translates to CSS Flexbox, making the design-to-code handoff seamless. This is why understanding Figma makes you a better frontend developer.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="completion-section">
+            <div class="completion-box">
+                <h2>Congratulations!</h2>
+                <p>You've completed the tutorial and built a functional Course Registration System prototype in Figma.</p>
+                <h3>What's Next?</h3>
+                <ul>
+                    <li>Read the <a href="report.html">full research report</a> to understand the theoretical framework behind UI/UX tools</li>
+                    <li>Experiment with Figma Variables for light/dark mode theming</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>CSE 3311 Object-Oriented Software Engineering - Honors Contract</p>
+            <p>© 2025 Arham Shams Sameer</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

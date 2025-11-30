@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Report - UI/UX Prototyping Research</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Figma UI/UX Tutorial</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Tutorial</a></li>
+                <li><a href="report.html" class="active">Full Report</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container report-container">
+        <article class="report">
+            <header class="report-header">
+                <h1>UI/UX Prototyping and Tooling Strategy for Object-Oriented Software Engineering</h1>
+                <p class="report-author">Arham Shams Sameer</p>
+                <p class="report-date">November 29, 2025</p>
+            </header>
+
+            <section class="executive-summary">
+                <h2>Executive Summary</h2>
+                <p>Historically, OOSE prioritized backend architecture over UI, but modern Agile development requires engineers to master "DesignOps" and interactive prototyping to validate requirements efficiently. This report serves as both a comparative analysis of design tools and a technical tutorial for building a "Course Registration System". Market analysis confirms Figma as the industry standard due to its OOP-aligned architecture, while Penpot offers a viable open-source alternative rooted in web standards; conversely, legacy tools like Adobe XD are now deemed obsolete. Ultimately, the report demonstrates that mastering Figma concepts like "Auto Layout" allows engineers to bridge the gap between abstract requirements and concrete frontend implementation.</p>
+            </section>
+
+            <section>
+                <h2>1. The Theoretical Framework of UI Engineering</h2>
+                <p>To understand why specific tools dominate the market and how they should be utilized, we must first establish the theoretical connection between visual design tools and software engineering principles. The era of drawing interfaces is gradually becoming outdated; modern tools are environments for visual programming where the output is a structured graph of objects rather than a bitmap image.</p>
+
+                <h3>1.1 The Evolution from Static Canvas to Dynamic DOM</h3>
+                <p>Early interface design relied on raster-based tools like Adobe Photoshop, which produced static images completely disconnected from the rendering logic of the browser or mobile OS. The transition to vector-based tools like Sketch introduced mathematical precision, but the fundamental data model remained a "canvas".</p>
+                <p>The current generation of tools, led by Figma and Penpot, operates on a data model that mirrors the Document Object Model (DOM) of a web page. Every element on the canvas is an object with properties, constraints, and relationships to parent/child nodes.</p>
+
+                <h3>1.2 OOSE Principles in Design Systems</h3>
+                <p>Some of the core concepts of CSE 3311: <strong>Encapsulation</strong>, <strong>Inheritance</strong>, and <strong>Polymorphism</strong>, are now significant in design tooling.</p>
+
+                <h4>1.2.1 Encapsulation and Modularity</h4>
+                <p>Encapsulation hides the internal state of an object and requires interaction through a defined interface. In Figma, this is achieved through <strong>Components</strong>. A "Master Component" encapsulates the visual styling (padding, color, typography) and logic (constraints, layout behavior) of a UI element. Instances of this component can be used throughout the application, but their internal structure is protected (changing an instance does not break the master definition unless an explicit override is applied).</p>
+
+                <h4>1.2.2 Inheritance (The Prototype Chain)</h4>
+                <p>Figma utilizes a strict inheritance model:</p>
+                <ul>
+                    <li><strong>Class Definition:</strong> The Main Component</li>
+                    <li><strong>Object Instantiation:</strong> The Instance</li>
+                    <li><strong>Inheritance:</strong> An instance inherits all properties of the main component. If the main component's background color is changed from blue to red, all instances inherit this change immediately</li>
+                    <li><strong>Overrides:</strong> When a specific instance is modified (e.g., changing the text of a button from "Submit" to "Cancel"), this acts as a local property override. This is similar to the concept of subclassing or overriding a method in OOP. The instance remains linked to the parent for all other properties, preserving the inheritance chain</li>
+                </ul>
+
+                <h4>1.2.3 Polymorphism via Properties</h4>
+                <p>Polymorphism allows objects to be treated as instances of their parent class while exhibiting specific behaviors. Figma's <strong>Component Properties</strong> allow components to morph based on inputs:</p>
+                <ul>
+                    <li><strong>Boolean Properties:</strong> Toggle visibility of internal elements (e.g., a button with or without an icon)</li>
+                    <li><strong>Instance Swap:</strong> Allows a child component (like an icon) to be swapped for any other compatible component (implementing a common interface), allowing a single "Button" component to act as a "Settings Button," "User Button," or "Delete Button" dynamically</li>
+                </ul>
+
+                <h3>1.3 The DesignOps Pipeline</h3>
+                <p>Just as DevOps bridged the gap between coding and deployment, <strong>DesignOps</strong> bridges the gap between design and coding. The modern UI tool must integrate into the CI/CD pipeline. It must support version control (branching/merging), design token synchronization (syncing JSON color values to code), and automated testing of accessibility. The selection of a tool like Figma or Penpot is therefore a decision about the efficiency of this pipeline.</p>
+            </section>
+
+            <section>
+                <h2>2. Comparative Analysis of UI/UX Tools</h2>
+                <p>The following analysis evaluates the four primary market contenders: Figma, Penpot, Adobe XD, and Sketch, based on their utility for software engineers and their alignment with modern web standards.</p>
+
+                <h3>2.1 Figma: The Cloud-Native Standard</h3>
+                <p>Figma is currently the industry standard, defined by its browser-first architecture. It runs on a C++ engine compiled to WebAssembly, rendering graphics via WebGL. This allows it to perform nearly as well as a native desktop application while running inside a browser tab.</p>
+
+                <h4>2.1.1 The "Multiplayer" Engine</h4>
+                <p>Figma's core differentiator is its real-time collaboration engine, built on Conflict-free Replicated Data Types (CRDTs). This technology allows multiple users (designers, developers, stakeholders) to edit the same document graph simultaneously without collision. For a CSE 3311 team project, this is critical, as it allows simultaneous work on different "Use Case" flows within the same file.</p>
+
+                <h4>2.1.2 Auto Layout: The Flexbox Abstraction</h4>
+                <p>Figma's Auto Layout is the feature most relevant to software engineers. It is a visual abstraction of CSS Flexbox:</p>
+                <ul>
+                    <li><strong>Direction:</strong> Vertical/Horizontal corresponds to <code>flex-direction: column/row</code></li>
+                    <li><strong>Resizing:</strong> "Hug Contents" is equivalent to <code>width: max-content</code>, while "Fill Container" is <code>flex-grow: 1</code></li>
+                    <li><strong>Gap:</strong> The space between items maps directly to the CSS <code>gap</code> property</li>
+                </ul>
+
+                <h4>2.1.3 Vector Networks</h4>
+                <p>Figma has a novel data structure for vector paths called <strong>Vector Networks</strong>. Traditional tools use paths defined as a sequence of segments (A connects to B connects to C). A Vector Network is a graph where multiple lines can connect to a single node. This makes drawing complex geometry (like icons) significantly more intuitive for engineers, who may think in terms of vertices and edges rather than Bezier curves.</p>
+
+                <h3>2.2 Penpot: The Open-Source Alternative</h3>
+                <p>Penpot distinguishes itself by being open-source (MPL 2.0 license) and relying on native web standards (SVG, CSS) rather than a proprietary rendering engine. It is the tool of choice for the open-source community and developers who prioritize code cleanliness over design speed.</p>
+
+                <h4>2.2.1 Native CSS Grid and Flexbox</h4>
+                <p>Unlike Figma's abstraction, Penpot exposes CSS Grid and Flexbox directly:</p>
+                <ul>
+                    <li><strong>CSS Grid:</strong> Penpot allows users to define a true grid container with rows, columns, and named areas. An item can span multiple cells (e.g., <code>grid-column: 1 / span 3</code>) natively. This is a massive advantage for designing complex dashboard layouts typical in enterprise software, as the handoff code requires no translation</li>
+                    <li><strong>Flex Layout:</strong> Penpot's flex implementation uses the standard CSS nomenclature (<code>justify-content</code>, <code>align-items</code>), making it immediately familiar to any developer with frontend experience</li>
+                </ul>
+
+                <h4>2.2.2 "Design as Code"</h4>
+                <p>Penpot's philosophy ensures that what is drawn can be coded. Figma allows designers to draw things that are impossible to implement efficiently (e.g., "squircle" smoothing that requires complex SVG paths). Penpot constrains the designer to web possibilities, ensuring that the "inspect" code is production-ready. This reduces the friction in the "Implementation" phase of the OOSE lifecycle.</p>
+
+                <h4>2.2.3 Self-Hosting and Data Sovereignty</h4>
+                <p>For projects with strict data security requirements (e.g., healthcare, defense), Penpot's ability to be self-hosted via Docker is a decisive advantage over Figma's cloud-only SaaS model. This ensures that intellectual property never leaves the organization's controlled infrastructure.</p>
+
+                <h3>2.3 Adobe XD</h3>
+                <p>Adobe XD was a strong contender until Adobe's attempted acquisition of Figma. Since the acquisition fell through in late 2023, Adobe has effectively ceased investment in XD.</p>
+                <ul>
+                    <li><strong>Status:</strong> "Maintenance Mode." No new features are being developed</li>
+                    <li><strong>Verdict:</strong> Starting a new project in Adobe XD in 2025 is technical debt. The tool lacks modern collaboration features, has inferior component logic compared to Figma, and has no migration path to future web standards. It is only relevant for maintaining legacy files</li>
+                </ul>
+
+                <h3>2.4 Sketch: For macOS Specialists</h3>
+                <p>Sketch remains a powerful tool for native macOS development but suffers from platform lock-in.</p>
+                <ul>
+                    <li><strong>Limitation:</strong> It runs only on Mac. This fragments teams where developers might be on Linux or Windows</li>
+                    <li><strong>Collaboration:</strong> Requires third-party tools (Abstract, Zeplin) to match Figma's native collaboration features</li>
+                    <li><strong>Verdict:</strong> While excellent for solo designers on Mac, it inhibits the cross-functional collaboration required in modern agile teams</li>
+                </ul>
+
+                <h3>2.5 Comparative Feature Matrix</h3>
+                <p>The following table synthesizes the capabilities of these tools, specifically weighting features relevant to the software engineering workflow:</p>
+
+                <div class="table-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature Category</th>
+                                <th>Feature</th>
+                                <th>Figma</th>
+                                <th>Penpot</th>
+                                <th>Adobe XD</th>
+                                <th>Sketch</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="3"><strong>Architecture</strong></td>
+                                <td>Platform</td>
+                                <td>Web (WASM/WebGL)</td>
+                                <td>Web (Standard DOM)</td>
+                                <td>Desktop (Native)</td>
+                                <td>Desktop (Mac Only)</td>
+                            </tr>
+                            <tr>
+                                <td>Rendering</td>
+                                <td>Proprietary Vector</td>
+                                <td>SVG/CSS</td>
+                                <td>Proprietary</td>
+                                <td>Proprietary</td>
+                            </tr>
+                            <tr>
+                                <td>License</td>
+                                <td>SaaS (Freemium)</td>
+                                <td>Open Source (Free)</td>
+                                <td>SaaS (Creative Cloud)</td>
+                                <td>License / Subscription</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2"><strong>Layout Engine</strong></td>
+                                <td>1D Layout</td>
+                                <td>Auto Layout (Robust)</td>
+                                <td>Flex Layout (Native)</td>
+                                <td>Stacks (Basic)</td>
+                                <td>Smart Layout</td>
+                            </tr>
+                            <tr>
+                                <td>2D Layout</td>
+                                <td>N/A (Nested Frames)</td>
+                                <td>CSS Grid (Native)</td>
+                                <td>N/A</td>
+                                <td>N/A</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2"><strong>OOD Support</strong></td>
+                                <td>Components</td>
+                                <td>Variants + Properties</td>
+                                <td>Component + CSS</td>
+                                <td>States</td>
+                                <td>Symbols</td>
+                            </tr>
+                            <tr>
+                                <td>Polymorphism</td>
+                                <td>Instance Swap / Bool</td>
+                                <td>Basic Swaps</td>
+                                <td>N/A</td>
+                                <td>Overrides</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2"><strong>Developer Experience</strong></td>
+                                <td>Handoff</td>
+                                <td>Dev Mode (Paid)</td>
+                                <td>Inspect (Free)</td>
+                                <td>Share Links</td>
+                                <td>via Zeplin</td>
+                            </tr>
+                            <tr>
+                                <td>Code Output</td>
+                                <td>CSS/iOS/Android</td>
+                                <td>CSS/SVG/HTML</td>
+                                <td>CSS (Basic)</td>
+                                <td>CSS (Basic)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Animation</strong></td>
+                                <td>Prototyping</td>
+                                <td>Smart Animate (Advanced)</td>
+                                <td>Basic Transitions</td>
+                                <td>Auto-Animate</td>
+                                <td>Prototyping</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>2.6 For CSE 3311</h3>
+                <p>For the purpose of this honors contract, <strong>Figma</strong> is the appropriate tool. Despite Penpot's theoretical advantages regarding web standards, Figma's dominance means that:</p>
+                <ol>
+                    <li><strong>Educational Resources:</strong> There are numerous tutorials available for students</li>
+                    <li><strong>Smart Animate:</strong> The ability to create high-fidelity, physics-based interactions is superior in Figma, which is crucial for demonstrating interactive application prototypes</li>
+                    <li><strong>Market Relevance:</strong> Proficiency in Figma is a highly hireable skill for software engineers in 2025</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>3. Additional Topics and Future Outlook</h2>
+
+                <h3>3.1 Figma Variables: The Bridge to JSON Logic</h3>
+                <p>Figma Variables allow switching "modes" (Light/Dark) instantly. We can bind these to a GitHub repo using plugins, updating <code>tokens.json</code> automatically. This is very useful in DesignOps workflows.</p>
+
+                <h3>3.2 The Penpot "Grid" Advantage</h3>
+                <p>While Figma uses nested Auto Layouts, Penpot allows true CSS Grid: <code>grid-template-columns: repeat(5, 1fr)</code>. For complex schedule grids, Penpot generates cleaner code.</p>
+            </section>
+
+            <section>
+                <h2>4. Conclusion</h2>
+                <p>This project has demonstrated that the boundary between interface design and software engineering is effectively dissolving. For a student of CSE 3311, the key realization is that modern design tools like Figma operate less like traditional drawing canvases and more like visual development environments.</p>
+                
+                <p>By constructing the Course Registration System prototype, this report validates that rigorous Object-Oriented Software Engineering principles, specifically modularity, encapsulation, and inheritance, are just as critical in the visual layer as they are in the backend. Treating UI components as "Classes" and their specific applications as "Instances" with polymorphic properties imposes architectural discipline that directly benefits the final code implementation. If a component hierarchy cannot be logically resolved in the design phase, it is unlikely to result in clean, maintainable code.</p>
+                
+                <p>While Figma is recommended in this report for its current market dominance and robust prototyping capabilities, the ultimate value lies in the engineering mindset adopted during the process. Whether implementing designs in Figma, Penpot, or future AI-assisted tools, the ability to design a scalable, object-oriented design system remains a fundamental skill for the modern software engineer.</p>
+            </section>
+
+            <section class="references">
+                <h2>References</h2>
+                <ol class="reference-list">
+                    <li>Penpot Blog. "7 reasons Penpot is more than just a Figma alternative." <a href="https://penpot.app/blog/7-reasons-penpot-is-more-than-just-a-figma-alternative" target="_blank">Link</a></li>
+                    <li>Squareboat. "Figma vs Adobe XD vs Sketch: What's Best in 2025?" <a href="https://www.squareboat.com/blog/figma-vs-adobe-xd-vs-sketch" target="_blank">Link</a></li>
+                    <li>Detachless. "Figma vs Penpot 2025: Which Design Tool is Right for Your Team?" <a href="https://detachless.com/blog/figma-vs-penpot-2025-complete-comparison" target="_blank">Link</a></li>
+                    <li>Synavos. "Figma vs Sketch vs Adobe XD: Which Design Tool Wins in 2025?" <a href="https://synavos.com/blogs/figma-vs-sketch-vs-adobe-xd/" target="_blank">Link</a></li>
+                    <li>Reddit r/FigmaDesign. "Goodbye Figma and your precious 'dev mode'." <a href="https://www.reddit.com/r/FigmaDesign/comments/1jzy35r/goodbye_figma_and_your_precious_dev_mode/" target="_blank">Link</a></li>
+                    <li>YouTube. "How to Create Expandable Figma Card Animation - Hover Effect Tutorial." <a href="https://www.youtube.com/watch?v=UkVWIEhFQQs" target="_blank">Link</a></li>
+                    <li>Arun Bharti. "Figma Design System Every Developer Should Know When Planning to Design Screens." Medium. <a href="https://medium.com/@arunb9525/figma-design-system-every-developer-should-know-when-planning-to-design-screens-2917b22ae8d9" target="_blank">Link</a></li>
+                    <li>Figma Developers. "Vector Network API." <a href="https://developers.figma.com/docs/plugins/api/VectorNetwork/" target="_blank">Link</a></li>
+                    <li>Figma Learn. "Parent, child, and sibling relationships." <a href="https://help.figma.com/hc/en-us/articles/360039959014-Parent-child-and-sibling-relationships" target="_blank">Link</a></li>
+                    <li>Uxcel. "Learn 8 essential techniques to design in Figma like a pro tutorial." <a href="https://app.uxcel.com/tutorials/learn-12-essential-techniques-to-design-in-figma-like-a-pro-961" target="_blank">Link</a></li>
+                </ol>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>CSE 3311 Object-Oriented Software Engineering - Honors Contract</p>
+            <p>© 2025 Arham Shams Sameer</p>
+        </div>
+    </footer>
+</body>
+</html>
